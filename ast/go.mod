@@ -6,11 +6,11 @@ require (
 	github.com/boschglobal/dse.clib/extra/go/command v1.0.36
 	github.com/boschglobal/dse.clib/extra/go/file v1.0.48
 	github.com/boschglobal/dse.schemas/code/go/dse v1.3.3
-	github.com/elliotchance/orderedmap/v2 v2.7.0
+	github.com/elliotchance/orderedmap/v2 v2.8.0
 	github.com/goccy/go-yaml v1.19.2
 	github.com/rogpeppe/go-internal v1.16.0
 	github.com/stretchr/testify v1.12.1
-	github.com/tidwall/gjson v1.20.5
+	github.com/tidwall/gjson v1.20.7
 	golang.org/x/tools v0.53.0
 	gopkg.in/yaml.v3 v3.0.1
 )
