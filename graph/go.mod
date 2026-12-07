@@ -6,7 +6,7 @@ require (
 	github.com/boschglobal/dse.clib/extra/go/command v1.0.36
 	github.com/boschglobal/dse.schemas/code/go/dse v1.3.3
 	github.com/gabriel-vasile/mimetype v1.4.16
-	github.com/jedib0t/go-pretty/v6 v6.9.3
+	github.com/jedib0t/go-pretty/v6 v6.9.4
 	github.com/neo4j/neo4j-go-driver/v5 v5.28.6
 	github.com/rogpeppe/go-internal v1.16.0
 	github.com/stretchr/testify v1.12.1
