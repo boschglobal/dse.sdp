@@ -27,7 +27,7 @@ DSE_BUILDER_IMAGE_NAME = dse-builder
 
 ###############
 ## Build parameters.
-SUBDIRS = examples/models ast dsl lsp graph
+SUBDIRS = examples/models ast dsl lsp graph dse-extension
 TESTDATA_SUBDIRS = tests/testdata/e2e
 
 
@@ -59,6 +59,7 @@ help:
 	@echo "  test          Run tests in all project subdirectories."
 	@echo "  test_e2e      Run end-to-end tests via testscript."
 	@echo "  examples      Download ModelC if needed, prepare out/examples, and build example models."
+	@echo "  extension     Build and package the DSE VS Code extension."
 	@echo "  generate      Build documentation and generate e2e test data."
 	@echo "  clean         Clean build artifacts in all subdirectories and remove out/."
 	@echo "  cleanall      Run clean, then also clean all subdirectories and remove build/."
@@ -77,6 +78,10 @@ help:
 .PHONY: build
 build:
 	@for d in $(SUBDIRS); do ($(MAKE) -C $$d build ); done
+
+.PHONY: extension
+extension:
+	$(MAKE) -C dse-extension package
 
 .PHONY: docker
 docker: build

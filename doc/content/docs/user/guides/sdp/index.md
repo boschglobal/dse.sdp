@@ -48,7 +48,7 @@ environment (e.g. WSL2 or Docker Desktop).
 	1. Open the Extensions view by pressing `Ctrl+Shift+X`.
 	2. Click the `...` (More Actions) menu in the top-right corner of the Extensions panel.
 	3. Select `Install from VSIX...`.
-	4. Navigate to the `lsp/out/bin` folder and select the generated `dse.vsix` file.
+  4. Run `make extension` at the repository root, then navigate to `dse-extension/build` and select the generated `dse-extension.vsix` file. Alternatively, `make -C dse-extension install` builds and installs the extension through the VS Code CLI.
 
 
 ### Native Linux
@@ -75,9 +75,82 @@ The following commands are available via the Command Palette (`Ctrl+Shift+P`) wh
 | Build (`DSE: Build`) | Generates `simulation.yaml` and `Taskfile.yml` from the active `.dse` file. This prepares the simulation environment. |
 | Check (`DSE: Check`) | Analyzes the simulation graph and produces a report to help visualize and verify the structure of the simulation. |
 | Run (`DSE: Run`) | Executes the simulation using the currently configured simulation definition. |
+| Generate Debug Configuration (`DSE: Generate Debug Configuration`) | Generates launch configurations for simulation models. |
 | Clean (`DSE: Clean`) | Performs a clean operation using `task: clean`, removing generated artifacts and build files. |
 | Cleanall (`DSE: Cleanall`) | Performs a deep clean via `task: cleanall`, removing all outputs and intermediate data. |
 
+#### Debugging Simulations
+
+1. Open a `.dse` file and run `DSE: Build`.
+2. Run `DSE: Generate Debug Configuration`. The command writes the configurations to `out/sim/plugins/vscode/launch.json` in the simulation project.
+3. In Run and Debug, open the configuration selector, choose `DSE Simulation...`, and select the model and project. The selected configuration is available as a recently used entry. When source paths are not found locally, select the corresponding source files. Set an enabled breakpoint in an identified model source file when prompted.
+4. Continue in the debugger. The extension starts Simer, waits for GDB server on port `2159`, and connects the debugger. For Windows, Simer output is available in the `DSE Windows Simer` output channel.
+
+Model binaries need debug information, such as DWARF generated with `-g`, for source-level breakpoints. Port `2159` must be available. The C/C++ VS Code extension is required. Linux simulations use the Simer container; Windows simulations use the native Windows executables in the generated simulation package.
+
+##### Windows GDB Setup
+
+These steps apply to a Windows simulation. Run VS Code with a Windows extension host. The extension uses WSL Ubuntu 22.04 and `x86_64-w64-mingw32-objdump` to inspect DLL debug information; install the tool in WSL if needed:
+
+```bash
+sudo apt update
+sudo apt install binutils-mingw-w64-x86-64
+```
+
+1. Install [MSYS2](https://www.msys2.org/), open its **MinGW64** terminal, and install the Windows debugger:
+
+  ```bash
+  pacman -S mingw-w64-x86_64-gdb
+  ```
+
+2. The current Windows Simer searches for `gdbserver` at `\usr\bin\gdbserver` on the simulation's drive. In PowerShell, copy the Windows executable to that location. The example assumes MSYS2 and the simulation are on drive `C:`; use the simulation's drive if different:
+
+  ```powershell
+  New-Item -ItemType Directory -Force C:\usr\bin
+  Copy-Item C:\msys64\mingw64\bin\gdbserver.exe C:\usr\bin\gdbserver.exe
+  ```
+
+  Creating the directory may require appropriate permissions. Do not overwrite an existing debugger without checking it first.
+
+3. The extension defaults to `C:\msys64\mingw64\bin\gdb.exe`. If MSYS2 is installed elsewhere, set `dse.windowsGdbPath` in VS Code settings to the full path to `gdb.exe`, then regenerate the debug configuration. The extension adds that executable's directory to Simer's `PATH` so the copied server can load its MSYS2 dependencies.
+
+The Linux WSL `gdbserver` cannot debug the Windows process. To verify the Windows installation manually, add the MSYS2 `mingw64\bin` directory to the PowerShell `PATH` and run `C:\usr\bin\gdbserver.exe --version`. If startup fails, check the `DSE Windows Simer` output channel and confirm the server is installed on the simulation's drive.
+
+##### Linux GDB Setup
+
+For Linux simulations, the VS Code C/C++ extension (`cppdbg`) requires GDB to be installed in the environment where the VS Code extension host runs.
+This applies to GitHub Codespaces, WSL, and Remote SSH environments.
+
+1. **Check whether GDB is installed:**
+
+   ```bash
+   which gdb
+   gdb --version
+   ```
+
+2. **Install GDB if it is not available:**
+
+   On Ubuntu/Debian-based environments, run:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y gdb
+   ```
+
+   Depending on your environment:
+
+   - **GitHub Codespaces:** Run the commands in the Codespaces terminal.
+   - **WSL:** Run the commands inside your Ubuntu WSL distribution.
+   - **Remote SSH:** Run the commands on the remote Linux host. If you don't have installation permissions, ask your administrator to install GDB.
+
+3. **Verify the installation:**
+
+   ```bash
+   which gdb
+   gdb --version
+   ```
+
+   The typical GDB executable path on Ubuntu is `/usr/bin/gdb`.
 
 #### Live AST View
 

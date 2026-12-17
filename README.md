@@ -40,7 +40,8 @@ dse.sdp
 │   └── cmd/graph/
 │       └── reports/        <-- Reports, packaged with the Report container.
 ├── licenses                <-- Third-party licenses.
-├── lsp                     <-- VS Code Language Server.
+├── lsp                     <-- VS Code extension and language server sources.
+├── dse-extension           <-- Esbuild bundles, VSIX packaging, and extension installation.
 ├── tests
 │   ├── e2e                 <-- End-to-end (E2E) tests.
 │   ├── scripts             <-- Scripts used by E2E tests.
@@ -118,7 +119,6 @@ $ nvm ls-remote
 $ nvm install v22.15.0
 
 # Install prerequisites.
-$ sudo npm install -g vsce
 $ sudo npm install -g http-server
 $ sudo npm install -g typescript
 $ sudo apt install golang-go
@@ -134,6 +134,9 @@ $ cd dse.sdp
 # Set up the SDP (local install).
 $ make
 $ make build install
+
+# Build only the esbuild-based extension package.
+$ make extension
 
 # Build containerised tools.
 $ make docker
