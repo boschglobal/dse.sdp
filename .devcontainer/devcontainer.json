@@ -14,7 +14,8 @@
                 "streetsidesoftware.code-spell-checker",
                 "janisdd.vscode-edit-csv",
                 "rafaelarvelo.vsplotter",
-                "ms-azuretools.vscode-docker"
+                "ms-azuretools.vscode-docker",
+                "ms-vscode.cpptools"
             ]
         }
     },
@@ -24,7 +25,7 @@
         },
         "ghcr.io/devcontainers/features/python:1": {
             "version": "3.12",
-            "installTools": true
+            "installTools": false
         },
         "ghcr.io/devcontainers/features/node:1": {
             "version": "latest"
@@ -40,7 +41,7 @@
     ],
     "remoteEnv": {},
     "onCreateCommand": [],
-    "postCreateCommand": "mkdir -p ~/.local/bin && pipx install --force uv && npm install -g http-server && python3 -m pip install --no-cache-dir notebook asammdf && make && make install || true && cd lsp && make install",
+    "postCreateCommand": "mkdir -p ~/.local/bin && npm install -g http-server && python -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install notebook asammdf && make && make install",
     "forwardPorts": [3001],
     "portsAttributes": {
         "2159": {
