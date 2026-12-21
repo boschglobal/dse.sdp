@@ -9,8 +9,8 @@ github.com/boschglobal/dse.clib/extra/go/file v1.0.48/go.mod h1:2jSOjLXC0QhLz/OP
 github.com/boschglobal/dse.schemas/code/go/dse v1.3.3 h1:PGR+XPkp7xU5dfE42F6UsMnLQUk0Fdk8Bwg+i+Trb0o=
 github.com/boschglobal/dse.schemas/code/go/dse v1.3.3/go.mod h1:rcS8cJKA4Mc5OSjgU7yPiArQbM4eWgIAnx1RVkhrIlw=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/elliotchance/orderedmap/v2 v2.8.0 h1:H8QWEflIkftYAE5j8JGLOfEydcXL6349Xg2DuhlkWdg=
-github.com/elliotchance/orderedmap/v2 v2.8.0/go.mod h1:85lZyVbpGaGvHvnKa7Qhx7zncAdBIBq6u56Hb1PRU5Q=
+github.com/elliotchance/orderedmap/v2 v2.9.0 h1:OXwekZeYq9XoHdEg7+HNTAfKzEcilCRh68V9r8nO90s=
+github.com/elliotchance/orderedmap/v2 v2.9.0/go.mod h1:85lZyVbpGaGvHvnKa7Qhx7zncAdBIBq6u56Hb1PRU5Q=
 github.com/goccy/go-yaml v1.19.2 h1:PmFC1S6h8ljIz6gMRBopkjP1TVT7xuwrButHID66PoM=
 github.com/goccy/go-yaml v1.19.2/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
