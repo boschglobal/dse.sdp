@@ -4,8 +4,8 @@ Development of a VSCode LSP (custom language) for defining simulations.
 ## Extension Setup
 ### Extension Packaging
 ```bash
-$ cd dse.sdp/lsp
-$ make
+$ cd dse.sdp
+$ make extension
 ```
 
 ### Install the Extension
@@ -15,7 +15,7 @@ $ make
 From within the WSL environment, run:
 
 ```bash
-make install
+make -C dse-extension install
 ```
 This installs the extension into the VS Code instance connected to WSL.
 
@@ -26,8 +26,8 @@ To install the extension into the native Windows VS Code:
 1. Build the extension:
 
    ```bash
-   cd dse.sdp/lsp
-   make
+   cd dse.sdp
+   make extension
    ```
 
 2. Open **Visual Studio Code (Windows)**.
@@ -41,7 +41,7 @@ To install the extension into the native Windows VS Code:
 6. Browse to and select:
 
    ```text
-   dse.sdp/lsp/out/bin/dse.vsix
+   dse.sdp/dse-extension/build/dse-extension.vsix
    ```
 
 7. Reload VS Code if prompted.

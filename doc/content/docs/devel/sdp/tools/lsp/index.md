@@ -47,5 +47,6 @@ The following commands are available via the Command Palette (`Ctrl+Shift+P`) wh
 | Build (`DSE: Build`) | Generates `simulation.yaml` and `Taskfile.yml` from the active `.dse` file. This prepares the simulation environment. |
 | Check (`DSE: Check`) | Analyzes the simulation graph and produces a report to help visualize and verify the structure of the simulation. |
 | Run (`DSE: Run`) | Executes the simulation using the currently configured simulation definition. |
+| Generate Debug Configuration (`DSE: Generate Debug Configuration`) | Generates launch configurations for simulation models. |
 | Clean (`DSE: Clean`) | Performs a clean operation using `task: clean`, removing generated artifacts and build files. |
 | Cleanall (`DSE: Cleanall`) | Performs a deep clean via `task: cleanall`, removing all outputs and intermediate data. |

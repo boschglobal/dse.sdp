@@ -23,32 +23,9 @@ node_modules/.stamp: $(NPM_DEPS)
 	npm install --no-audit --no-fund --prefer-offline
 	touch $@
 
-EXTENSION_NAME := dse.dse-1.0.0
 .PHONY: install
 install: build
-	@if ! command -v vsce >/dev/null 2>&1; then \
-		echo "Installing @vscode/vsce..."; \
-		npm install -g @vscode/vsce; \
-	fi
-	vsce package --out ./out/bin/dse.vsix
-	$(MAKE) install-extension
 	@pip install matplotlib || true
-
-.PHONY: install-extension
-install-extension:
-	@if [ "$(CODESPACES)" = "true" ]; then \
-		echo "Installing extension in Codespaces..."; \
-		rm -rf /home/vscode/.vscode-remote/extensions/$(EXTENSION_NAME); \
-		rm -rf /home/vscode/.vscode-remote/extensions/temp; \
-		mkdir -p /home/vscode/.vscode-remote/extensions/temp; \
-		unzip -q ./out/bin/dse.vsix "extension/*" -d /home/vscode/.vscode-remote/extensions/temp; \
-		mkdir -p /home/vscode/.vscode-remote/extensions/$(EXTENSION_NAME); \
-		mv /home/vscode/.vscode-remote/extensions/temp/extension/* /home/vscode/.vscode-remote/extensions/$(EXTENSION_NAME)/; \
-		rm -rf /home/vscode/.vscode-remote/extensions/temp; \
-	else \
-		echo y | code --install-extension ./out/bin/dse.vsix; \
-	fi
-	@exit 0
 
 .PHONY: test
 test:
